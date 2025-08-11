@@ -1,0 +1,215 @@
+body {
+    /* تحديد خط أساسي للموقع، مع توفير بدائل */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5; /* لون خلفية رمادي فاتح */
+    color: #1c1e21; /* لون نص داكن */
+    line-height: 1.6; /* تحسين قابلية القراءة بزيادة المسافة بين السطور */
+    margin: 0;
+    /* تم نقل الحشوة إلى وسم main ليتناسب مع شريط التنقل */
+}
+
+h1 {
+    color: #0056b3; /* لون أزرق مميز للعنوان الرئيسي */
+}
+
+p {
+    font-size: 1.1rem; /* حجم خط أكبر قليلاً للفقرات */
+}
+
+section {
+    background-color: #ffffff; /* خلفية بيضاء للقسم */
+    margin-top: 20px; /* هامش علوي للفصل بين الأقسام */
+    padding: 20px;
+    border-radius: 8px; /* حواف دائرية */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* ظل خفيف لإعطاء عمق */
+}
+
+ul {
+    list-style-type: none; /* إزالة نقاط التعداد */
+    padding-right: 0; /* إزالة الحشوة الافتراضية للقائمة */
+}
+
+li a {
+    text-decoration: none; /* إزالة الخط تحت الروابط */
+    color: #007bff; /* لون أزرق للروابط */
+    display: block; /* جعل الرابط يملأ عنصر القائمة لتسهيل النقر */
+    padding: 8px 0;
+    transition: color 0.2s ease-in-out; /* انتقال ناعم عند تغيير اللون */
+}
+
+li a:hover {
+    color: #0056b3; /* تغيير لون الرابط عند مرور الفأرة فوقه */
+}
+
+/* --- تنسيقات شريط التنقل (Navbar) --- */
+header {
+    background-color: #ffffff;
+    padding: 10px 40px; /* زيادة الحشوة الجانبية */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky; /* يجعل الشريط يلتصق بأعلى الصفحة عند التمرير */
+    top: 0;
+    z-index: 1000; /* يضمن بقاء الشريط فوق العناصر الأخرى */
+}
+
+nav {
+    display: flex;
+    justify-content: space-between; /* توزيع المسافة بين الشعار والقائمة */
+    align-items: center;
+}
+
+nav .logo {
+    font-size: 1.6rem;
+    font-weight: 700; /* خط أعرض */
+    color: #0056b3;
+    text-decoration: none;
+}
+
+/* إعادة تعيين تنسيقات القائمة داخل شريط التنقل */
+nav ul {
+    display: flex; /* عرض عناصر القائمة بشكل أفقي */
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin-left: 25px; /* مسافة بين عناصر القائمة (بما أن الصفحة من اليمين لليسار) */
+}
+
+/* تنسيق الروابط داخل شريط التنقل بشكل خاص */
+nav ul li a {
+    display: inline-block; /* إعادة التعيين من block */
+    padding: 5px 0; /* تعديل الحشوة */
+    color: #333;
+    font-weight: 500;
+}
+
+/* تغيير لون روابط شريط التنقل عند المرور عليها، يختلف عن الروابط الأخرى */
+nav ul li a:hover {
+    color: #007bff;
+}
+
+main {
+    padding: 20px 40px; /* إضافة حشوة للمحتوى الرئيسي لتعويض إزالتها من body */
+}
+
+/* --- تنسيقات معرض الصور --- */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* مسافة بين الصور */
+    justify-content: center; /* توسيط الصور في المعرض */
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 300px; /* تحديد عرض أقصى للصورة */
+    height: auto; /* الحفاظ على نسبة العرض إلى الارتفاع */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.gallery img:hover {
+    transform: scale(1.05); /* تكبير بسيط عند المرور */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- تنسيقات الفيديو المتجاوب --- */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* نسبة 16:9 للحفاظ على أبعاد الفيديو */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #000;
+    border-radius: 8px; /* نفس الحواف الدائرية للأقسام الأخرى */
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- تنسيقات التذييل (Footer) --- */
+footer {
+    background-color: #343a40; /* لون رمادي داكن */
+    color: #f8f9fa; /* لون نص فاتح */
+    text-align: center;
+    padding: 25px 40px;
+    margin-top: 40px; /* لإضافة مسافة فوق التذييل */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* للسماح بالالتفاف على الشاشات الصغيرة */
+    gap: 20px;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 1rem; /* إعادة تعيين حجم الخط للفقرة داخل التذييل */
+}
+
+.social-links a {
+    color: #f8f9fa;
+    text-decoration: none;
+    margin-left: 15px; /* مسافة بين الروابط (لصفحة RTL) */
+    transition: color 0.2s ease-in-out;
+}
+
+.social-links a:hover {
+    color: #007bff; /* نفس لون الروابط المميز في الموقع */
+}
+
+/* --- تنسيقات نموذج التواصل --- */
+.contact-form {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* مسافة بين حقول النموذج */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit; /* استخدام نفس خط الموقع */
+    font-size: 1rem;
+    box-sizing: border-box; /* لضمان أن الحشوة لا تزيد من العرض */
+    width: 100%;
+}
+
+.btn-submit {
+    padding: 12px 20px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease-in-out;
+    align-self: flex-start; /* محاذاة الزر إلى بداية المحور (اليمين في RTL) */
+}
+
+.btn-submit:hover {
+    background-color: #007bff;
+}
